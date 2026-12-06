@@ -1,0 +1,22 @@
+# What this repo tells the Flownet expert about itself.
+#
+# Everything under .justai/ is synced by fnetai/expert-sync into the `flownet` dataset (the
+# action's default, so no `dataset:` line). .justai/expert/reference/form-group.md is the
+# reference for the node: written for someone, a developer or an agent, who builds a flow in
+# which a screen keeps its place while a group of questions, or several of them side by
+# side, runs inside it.
+#
+# Three sources are synced with it:
+#
+#   src/     the form
+#   tests/   pieces of flow shown in the form in a DOM, and answered
+#   app/     the demo page
+#
+# Patterns match the file name and folders are searched already.
+sources:
+  - dir: src
+    patterns: ["*"]
+  - dir: tests
+    patterns: ["*.mjs"]
+  - dir: app
+    patterns: ["*"]
