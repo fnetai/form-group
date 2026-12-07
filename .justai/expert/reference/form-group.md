@@ -266,4 +266,4 @@ gives a function of a flow.
 ## Tests
 
 `fnode build`, then `frun test`: `tests/group.test.mjs` runs on the built package with React
-and a DOM (jsdom) from `.workspace`.
+and a DOM (jsdom) from the workspace of the project, where `frun test` runs them.
