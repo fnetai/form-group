@@ -32,6 +32,9 @@ queries:
   - "Is there a published form that mounts a flow?"
   - "How do I build a Typeform question group in Flownet?"
   - "Can the questions of a group branch on an earlier answer?"
+  - "How does going back work inside a group of questions?"
+  - "Why does a group of questions show one back arrow?"
+  - "Does the back button of the browser work inside a group of questions?"
 
   # Noun/keyword phrases
   - "@fnet/form-group"
@@ -180,6 +183,29 @@ The form has no button of its own. The questions inside have theirs.
   (gone through in Chrome). On a touch screen nothing is focused.
 - **How the panes are placed.** Side by side where two fit (each at least 16rem wide), one
   under the other on a phone.
+
+## The way back in a group
+
+A group has two ways back: its own, to the screen before the group (the flow around says
+`features: back: true`), and the way of the questions inside, to the question before (the
+flow inside says `features: back: true` itself; each flow says its own).
+
+- **One arrow**, in the head of the group, above its title. It leads the nearest way: to
+  the question before while the question inside has one, and out of the group from its
+  first question. The frame does it (`@fnet/react-layout-asya` 0.2.8: a frame inside a
+  frame gives its way back to the one around it). With an earlier frame the group and the
+  question each drew an arrow, and the one of the group left it from any question.
+- **The back of the browser** (`features: history: true` on the flow the page starts with)
+  goes the same way: the question before first, then out of the group.
+- **With `panes`** each piece keeps its own arrow, above its question: the arrow of the
+  group could not say which pane it means.
+- **A person who comes back to the group from a later screen** starts at its first
+  question. The questions have the answers they had, when the flow inside says
+  `features: back: true`.
+
+Nothing of this is in the form: it gives the flow its place, and the frame and the flows
+do the rest. Played in `fnetai/damage-report` (its `play-back` list goes back inside the
+group with the arrow and with the back of the browser).
 
 ## When a piece fails
 
