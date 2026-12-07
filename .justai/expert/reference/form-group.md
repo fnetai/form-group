@@ -199,9 +199,13 @@ flow inside says `features: back: true` itself; each flow says its own).
   goes the same way: the question before first, then out of the group.
 - **With `panes`** each piece keeps its own arrow, above its question: the arrow of the
   group could not say which pane it means.
-- **A person who comes back to the group from a later screen** starts at its first
-  question. The questions have the answers they had, when the flow inside says
-  `features: back: true`.
+- **A person who comes back to the group from a later screen** is at its last question:
+  the flow inside is come back into at the question it was left at, and the questions
+  before it are answered as they were, without being shown (the Flownet CLI after 1.28.0;
+  see "Where the way back leads" in its forms reference). So the way back is the way the
+  person came: the screen after the group, its last question, the one before, the screen
+  before the group. Coming to the group going on, it starts at its first question. The
+  questions have the answers they had, when the flow inside says `features: back: true`.
 
 Nothing of this is in the form: it gives the flow its place, and the frame and the flows
 do the rest. Played in `fnetai/damage-report` (its `play-back` list goes back inside the
